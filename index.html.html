@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sanctuary of Love & Calm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        sand: '#F2ECE4',
+                        dustyRose: '#D8A7A7',
+                        deepRose: '#9E6262',
+                        sage: '#9CAF9C',
+                        deepSage: '#5F745F',
+                        lavender: '#C8BFE7',
+                        twilight: '#181622',
+                        twilightCard: '#232030',
+                        candleGold: '#E8C589',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            transition: background-color 0.8s ease, color 0.8s ease;
+            overflow-x: hidden;
+        }
+
+        /* Reliable 3D Card Flip Rules */
+        .love-card {
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .love-card.is-flipped .card-inner {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+
+        /* Breathing Orb Smooth Transitions */
+        #breathing-orb {
+            transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 4s ease, background-color 4s ease;
+        }
+
+        #breathing-orb.inhale {
+            transform: scale(1.45);
+        }
+
+        #breathing-orb.hold {
+            transform: scale(1.48);
+        }
+
+        #breathing-orb.exhale {
+            transition: transform 6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 6s ease;
+            transform: scale(0.95);
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-85vh) scale(1.3) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatUpHeart 4.5s ease-out forwards;
+        }
+
+        /* Warm Hug Screen Glow Overlay */
+        #hug-glow-overlay {
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        /* Worry Release Dissolve Animation */
+        @keyframes dissolveUpward {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-28px) scale(0.96);
+                filter: blur(8px);
+            }
+        }
+
+        .worry-dissolving {
+            animation: dissolveUpward 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+
+        /* Tactile Calm Bubble Pop */
+        .calm-bubble {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, box-shadow 0.3s ease;
+        }
+
+        .calm-bubble.popped {
+            transform: scale(0.84);
+            opacity: 0.42;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(216, 167, 167, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(216, 167, 167, 0.75);
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-700 dark:bg-twilight dark:text-stone-200 font-sans antialiased selection:bg-dustyRose/30">
+
+    <!-- Ambient Background Canvas -->
+    <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Warm Hug Glow Overlay -->
+    <div id="hug-glow-overlay" class="fixed inset-0 pointer-events-none z-50 opacity-0 bg-gradient-to-tr from-rose-300/30 via-amber-200/25 to-purple-300/30 dark:from-amber-500/20 dark:via-rose-500/20 dark:to-purple-600/20 backdrop-blur-[1px]"></div>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- Top Floating Control Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 sm:px-8 sm:py-4 flex justify-between items-center pointer-events-none">
+        <div class="pointer-events-auto bg-white/75 dark:bg-twilightCard/75 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-stone-200/60 dark:border-stone-700/50 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-dustyRose animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-serif italic text-stone-600 dark:text-stone-300">Just for <span class="wife-name-display font-medium">My Love</span></span>
+        </div>
+
+        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+            <!-- Calming Soundscape Toggle -->
+            <button id="audio-toggle-btn" type="button" onclick="toggleSoundscape()" aria-label="Toggle calming background audio" class="flex items-center gap-2 bg-white/75 dark:bg-twilightCard/80 hover:bg-white dark:hover:bg-twilightCard backdrop-blur-md px-3.5 py-2 rounded-full shadow-sm border border-stone-200/60 dark:border-stone-700/50 text-xs sm:text-sm font-medium transition-all duration-300 text-stone-700 dark:text-stone-200">
+                <svg id="audio-icon-off" class="w-4 h-4 text-deepRose dark:text-candleGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <svg id="audio-icon-on" class="w-4 h-4 text-deepSage dark:text-candleGold hidden animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                <span id="audio-label" class="hidden sm:inline">Calm Audio</span>
+            </button>
+
+            <!-- Candlelight / Night Mode Toggle -->
+            <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle Evening Candlelight Mode" class="flex items-center gap-2 bg-white/75 dark:bg-twilightCard/80 hover:bg-white dark:hover:bg-twilightCard backdrop-blur-md px-3.5 py-2 rounded-full shadow-sm border border-stone-200/60 dark:border-stone-700/50 text-xs sm:text-sm font-medium transition-all duration-300 text-stone-700 dark:text-candleGold">
+                <svg id="theme-icon-moon" class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+                <svg id="theme-icon-sun" class="w-4 h-4 text-candleGold hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span id="theme-label" class="hidden md:inline">Candlelight</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24 space-y-24 sm:space-y-32">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-[75vh] flex flex-col justify-center items-center text-center px-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dustyRose/15 dark:bg-candleGold/10 text-deepRose dark:text-candleGold text-xs sm:text-sm font-medium mb-6 border border-dustyRose/25 dark:border-candleGold/20">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+                <span>A Quiet Space Made With Love</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-stone-800 dark:text-stone-100 leading-tight max-w-3xl mb-6">
+                Take a deep breath, <span class="italic text-deepRose dark:text-candleGold wife-name-display">my love</span>.
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-stone-600 dark:text-stone-300 font-light leading-relaxed max-w-2xl mb-10">
+                You are safe, you are cherished, and you don’t have to carry the weight of the world right now. Set down your worries for a few minutes and let me take care of your heart.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <button type="button" onclick="startGuidedSanctuary()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-deepRose hover:bg-rose-800 dark:bg-candleGold dark:hover:bg-amber-300 text-white dark:text-twilight font-medium shadow-lg shadow-deepRose/20 dark:shadow-candleGold/15 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                    <span>Begin Calming Experience</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </button>
+                <a href="#love-letter" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/70 dark:bg-twilightCard/70 hover:bg-white dark:hover:bg-twilightCard text-stone-700 dark:text-stone-200 font-medium border border-stone-200/80 dark:border-stone-700/60 transition-all duration-300">
+                    Read My Note to You
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. GUIDED BREATHING ORB -->
+        <section id="breathing-section" class="scroll-mt-24">
+            <div class="bg-white/65 dark:bg-twilightCard/65 backdrop-blur-lg rounded-3xl p-8 sm:p-12 shadow-xl shadow-stone-200/40 dark:shadow-black/30 border border-white/80 dark:border-stone-700/50 text-center max-w-3xl mx-auto">
+                <span class="text-xs uppercase tracking-widest text-deepSage dark:text-sage font-semibold">Step One • Release Tension</span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-stone-800 dark:text-stone-100 mt-2 mb-3">Breathe With Me</h2>
+                <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-lg mx-auto mb-10">
+                    Unclench your jaw, drop your shoulders away from your ears, and let the glowing orb guide your breath.
+                </p>
+
+                <div class="relative flex items-center justify-center h-64 sm:h-72 my-4">
+                    <div id="orb-halo" class="absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-tr from-dustyRose/25 via-lavender/25 to-sage/25 dark:from-candleGold/15 dark:via-rose-400/15 dark:to-purple-400/15 blur-xl transition-transform duration-1000"></div>
+
+                    <div id="breathing-orb" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-dustyRose/80 via-rose-200/90 to-lavender/80 dark:from-candleGold/70 dark:via-amber-200/60 dark:to-rose-400/60 shadow-2xl shadow-dustyRose/40 dark:shadow-candleGold/25 flex flex-col items-center justify-center p-4 border border-white/60 dark:border-white/20">
+                        <span id="breath-instruction" class="font-serif text-lg sm:text-xl font-medium text-stone-800 dark:text-twilight text-center leading-snug">
+                            Ready?
+                        </span>
+                        <span id="breath-timer" class="text-xs font-medium text-stone-700/80 dark:text-twilight/80 mt-1">
+                            Tap below to start
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="breath-toggle-btn" type="button" onclick="toggleBreathing()" class="px-7 py-3 rounded-full bg-sage hover:bg-deepSage dark:bg-sage/80 dark:hover:bg-sage text-white dark:text-twilight font-medium transition-all duration-300 shadow-md shadow-sage/20">
+                        Start Guided Breathing
+                    </button>
+                    <span id="breath-cycles-badge" class="text-xs text-stone-500 dark:text-stone-400 px-3 py-1.5 rounded-full bg-stone-100/80 dark:bg-stone-800/60">
+                        Calm breaths completed: <strong id="cycle-count">0</strong>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2B. INTERACTIVE STRESS RELIEVERS -->
+        <section id="stress-relievers" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-widest text-deepRose dark:text-candleGold font-semibold">Step Two • Let Go & Unwind</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-800 dark:text-stone-100 mt-2 mb-3">Interactive Stress Relievers</h2>
+                <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">
+                    Set down whatever is weighing on your mind, or tap the sensory bubbles to quiet racing thoughts.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Worry Jar -->
+                <div class="bg-white/75 dark:bg-twilightCard/75 backdrop-blur-lg rounded-3xl p-6 sm:p-8 shadow-lg shadow-stone-200/40 dark:shadow-black/30 border border-dustyRose/30 dark:border-stone-700/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dustyRose/20 dark:bg-candleGold/15 text-deepRose dark:text-candleGold text-xs font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                <span>Worry Jar</span>
+                            </span>
+                            <span class="text-xs text-stone-400 dark:text-stone-500">Nothing is saved or judged</span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl text-stone-800 dark:text-stone-100 mb-2">Release Your Worries</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 mb-5 leading-relaxed">
+                            Type out whatever is making you anxious, tired, or stressed. When you're ready, release it into the sky and watch it dissolve.
+                        </p>
+
+                        <div class="relative">
+                            <textarea id="worry-input" rows="4" placeholder="Write what's on your mind right now... (e.g., too much work today, feeling overwhelmed, tired)" class="w-full p-4 rounded-2xl bg-cream/80 dark:bg-twilight/80 border border-stone-200/90 dark:border-stone-700 text-stone-700 dark:text-stone-200 placeholder-stone-400 text-sm sm:text-base focus:outline-none focus:border-deepRose dark:focus:border-candleGold transition-all resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-4">
+                        <button id="release-worry-btn" type="button" onclick="releaseWorry()" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-deepRose to-rose-700 dark:from-candleGold dark:to-amber-400 text-white dark:text-twilight font-medium text-sm shadow-md shadow-deepRose/20 dark:shadow-candleGold/15 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                            <span>Release into the Sky</span>
+                        </button>
+
+                        <div id="worry-reassurance" class="hidden p-4 rounded-2xl bg-sage/15 dark:bg-sage/10 border border-sage/30 text-center text-xs sm:text-sm text-deepSage dark:text-sage font-serif italic transition-all duration-500">
+                            It is gone. You don't have to carry that weight alone anymore—I'm right here beside you.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calm Touch Sensory Bubbles -->
+                <div class="bg-white/75 dark:bg-twilightCard/75 backdrop-blur-lg rounded-3xl p-6 sm:p-8 shadow-lg shadow-stone-200/40 dark:shadow-black/30 border border-sage/35 dark:border-stone-700/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage/20 dark:bg-sage/15 text-deepSage dark:text-sage text-xs font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Calm Touch</span>
+                            </span>
+                            <button type="button" onclick="resetCalmBubbles()" class="text-xs font-medium text-deepSage dark:text-sage hover:underline">
+                                Refresh Bubbles
+                            </button>
+                        </div>
+
+                        <h3 class="font-serif text-2xl text-stone-800 dark:text-stone-100 mb-2">Tap to Quiet Your Mind</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 mb-5 leading-relaxed">
+                            Gently tap the soothing bubbles to hear a soft chime and receive a pocket-sized reminder from me.
+                        </p>
+
+                        <div id="calm-bubbles-grid" class="grid grid-cols-4 gap-3 sm:gap-3.5 my-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <div id="bubble-affirmation-box" class="p-3.5 rounded-2xl bg-cream/90 dark:bg-twilight/80 border border-stone-200/70 dark:border-stone-700/60 text-center min-h-[3.25rem] flex items-center justify-center">
+                            <span id="bubble-affirmation-text" class="font-serif italic text-sm sm:text-base text-stone-700 dark:text-candleGold">
+                                Tap any bubble for a gentle chime & note...
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2C. SOOTHING MUSIC & MELODIES -->
+        <section id="music-section" class="scroll-mt-24">
+            <div class="bg-white/75 dark:bg-twilightCard/75 backdrop-blur-lg rounded-3xl p-6 sm:p-10 shadow-xl shadow-stone-200/40 dark:shadow-black/30 border border-lavender/40 dark:border-stone-700/60 max-w-4xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs uppercase tracking-widest text-purple-800 dark:text-purple-300 font-semibold">Step Three • Comforting Songs For You</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-stone-800 dark:text-stone-100 mt-2 mb-3">Soothing Music & Melodies</h2>
+                    <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">
+                        Choose a song below to listen to a gentle calming melody right here, or open the full song directly on YouTube.
+                    </p>
+                </div>
+
+                <!-- Track Selector Pills -->
+                <div id="music-track-buttons" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Distinct Selectable Track Cards -->
+                <div id="music-track-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Built-in Calming Melody Player Card -->
+                <div id="music-player-stage" class="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-rose-50/90 via-cream to-lavender/35 dark:from-twilight dark:via-twilightCard dark:to-purple-950/35 p-6 sm:p-8 shadow-inner border border-stone-200/70 dark:border-stone-700/60">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
+                            <button id="melody-play-btn" type="button" onclick="toggleMelodyPlayback()" aria-label="Play or pause soothing melody" class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-tr from-deepRose to-rose-700 dark:from-candleGold dark:to-amber-400 text-white dark:text-twilight shadow-lg shadow-deepRose/25 dark:shadow-candleGold/20 flex items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95">
+                                <svg id="melody-icon-play" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                                <svg id="melody-icon-pause" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                </svg>
+                            </button>
+                            <div>
+                                <span id="active-track-mood-tag" class="inline-block text-[11px] uppercase tracking-wider font-semibold px-3 py-0.5 rounded-full bg-dustyRose/20 dark:bg-candleGold/15 text-deepRose dark:text-candleGold mb-1.5">
+                                    Gentle & Uplifting
+                                </span>
+                                <h4 id="active-track-title" class="font-serif text-xl sm:text-2xl text-stone-800 dark:text-stone-100">Kinna Sona</h4>
+                                <p id="active-track-subtitle" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-1">
+                                    A soft reminder of how lovely you are to me—even when you're tired or stressed.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center md:items-end gap-2 shrink-0">
+                            <span id="melody-status-badge" class="text-xs font-medium text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
+                                <span id="melody-status-dot" class="w-2 h-2 rounded-full bg-stone-300 dark:bg-stone-600"></span>
+                                <span id="melody-status-text">Melody Paused</span>
+                            </span>
+                            <span class="text-[11px] text-stone-400 dark:text-stone-500">Soft harmonic & piano-like notes</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-stone-200/70 dark:border-stone-700/60">
+                        <p class="text-xs font-medium text-stone-500 dark:text-stone-400 mb-3 text-center md:text-left">
+                            Open full official songs on YouTube:
+                        </p>
+                        <div id="youtube-song-links" class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <p id="active-track-support-note" class="font-serif italic text-sm text-stone-600 dark:text-stone-300 text-center sm:text-left">
+                        "Whenever you feel worn out or self-critical, let this be my reminder that you are endlessly lovely to me."
+                    </p>
+
+                    <a id="active-track-external-link" href="https://www.youtube.com/results?search_query=Kinna+Sona+Jubin+Nautiyal+Bhaag+Johnny+song" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-twilight hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 text-xs font-medium shadow-sm transition-all">
+                        <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        <span>Open "Kinna Sona" on YouTube</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. REASONS WHY I LOVE YOU (INTERACTIVE COMFORT CARDS) -->
+        <section id="love-reasons" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-widest text-deepRose dark:text-candleGold font-semibold">Step Four • Gentle Reminders</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-800 dark:text-stone-100 mt-2 mb-3">Why You Are My Everything</h2>
+                <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">
+                    Tap any card to flip it open and read a reminder of how deeply you are loved, or draw a fresh set anytime.
+                </p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards dynamically rendered via JavaScript -->
+            </div>
+
+            <!-- Draw New Cards Button -->
+            <div class="mt-8 text-center">
+                <button type="button" onclick="shuffleLoveCards()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/80 dark:bg-twilightCard/80 hover:bg-white dark:hover:bg-twilightCard text-stone-700 dark:text-stone-200 border border-stone-200/80 dark:border-stone-700/60 shadow-sm text-sm font-medium transition-all duration-300 hover:shadow">
+                    <svg class="w-4 h-4 text-deepRose dark:text-candleGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Draw New Love Notes</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. "OPEN WHEN..." STRESS-RELIEF LETTERS -->
+        <section id="open-when" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-widest text-deepSage dark:text-sage font-semibold">Step Five • Comfort Envelopes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-800 dark:text-stone-100 mt-2 mb-3">Open When Your Heart Needs It</h2>
+                <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300">
+                    Choose the envelope that matches how you are feeling right now.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Envelope 1 -->
+                <button type="button" onclick="openEnvelope(0)" class="group text-left bg-white/75 dark:bg-twilightCard/75 hover:bg-white dark:hover:bg-twilightCard backdrop-blur-md p-6 sm:p-7 rounded-3xl border border-dustyRose/30 dark:border-stone-700/60 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-dustyRose/20 dark:bg-candleGold/15 text-deepRose dark:text-candleGold flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <span class="text-xs font-medium text-deepRose dark:text-candleGold uppercase tracking-wider">Open When...</span>
+                        <h3 class="font-serif text-xl text-stone-800 dark:text-stone-100 mt-1 mb-2">You Feel Overwhelmed</h3>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">For the days when everything feels too loud, too fast, or too heavy.</p>
+                    </div>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-deepRose dark:text-candleGold group-hover:translate-x-1 transition-transform">
+                        <span>Break wax seal & read</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+
+                <!-- Envelope 2 -->
+                <button type="button" onclick="openEnvelope(1)" class="group text-left bg-white/75 dark:bg-twilightCard/75 hover:bg-white dark:hover:bg-twilightCard backdrop-blur-md p-6 sm:p-7 rounded-3xl border border-sage/35 dark:border-stone-700/60 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sage/25 dark:bg-sage/20 text-deepSage dark:text-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <span class="text-xs font-medium text-deepSage dark:text-sage uppercase tracking-wider">Open When...</span>
+                        <h3 class="font-serif text-xl text-stone-800 dark:text-stone-100 mt-1 mb-2">You Doubt Yourself</h3>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">When you forget just how extraordinary, strong, and wonderful you truly are.</p>
+                    </div>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-deepSage dark:text-sage group-hover:translate-x-1 transition-transform">
+                        <span>Break wax seal & read</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+
+                <!-- Envelope 3 -->
+                <button type="button" onclick="openEnvelope(2)" class="group text-left bg-white/75 dark:bg-twilightCard/75 hover:bg-white dark:hover:bg-twilightCard backdrop-blur-md p-6 sm:p-7 rounded-3xl border border-lavender/40 dark:border-stone-700/60 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-lavender/30 dark:bg-purple-400/20 text-purple-800 dark:text-purple-300 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </div>
+                        <span class="text-xs font-medium text-purple-800 dark:text-purple-300 uppercase tracking-wider">Open When...</span>
+                        <h3 class="font-serif text-xl text-stone-800 dark:text-stone-100 mt-1 mb-2">You Just Need a Hug</h3>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">For when we are apart or you simply want to feel wrapped in my arms.</p>
+                    </div>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-purple-800 dark:text-purple-300 group-hover:translate-x-1 transition-transform">
+                        <span>Break wax seal & read</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. PERSONAL LOVE LETTER & VIRTUAL HUG -->
+        <section id="love-letter" class="scroll-mt-24">
+            <div class="relative bg-white/80 dark:bg-twilightCard/80 backdrop-blur-xl rounded-3xl p-8 sm:p-14 shadow-xl shadow-stone-200/50 dark:shadow-black/40 border border-dustyRose/30 dark:border-candleGold/20 max-w-3xl mx-auto">
+                <div class="flex justify-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-dustyRose/20 dark:bg-candleGold/15 flex items-center justify-center text-deepRose dark:text-candleGold">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-center text-stone-800 dark:text-stone-100 mb-8">
+                    Dearest <span class="wife-name-display italic text-deepRose dark:text-candleGold">My Love</span>,
+                </h2>
+
+                <div id="main-letter-body" class="space-y-5 text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed font-light">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-stone-200/70 dark:border-stone-700/60 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 italic">Forever and always yours,</p>
+                        <p id="husband-signature-display" class="font-serif text-2xl text-stone-800 dark:text-candleGold mt-1">Your Husband</p>
+                    </div>
+
+                    <button type="button" onclick="triggerVirtualHug()" class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-deepRose to-rose-700 dark:from-candleGold dark:to-amber-400 text-white dark:text-twilight font-medium shadow-lg shadow-deepRose/25 dark:shadow-candleGold/20 transition-all duration-300 transform hover:scale-105 active:scale-95">
+                        <svg class="w-5 h-5 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Receive a Warm Hug</span>
+                    </button>
+                </div>
+
+                <div id="hug-message-banner" class="hidden mt-6 p-4 rounded-2xl bg-dustyRose/15 dark:bg-candleGold/10 border border-dustyRose/30 dark:border-candleGold/25 text-center text-sm sm:text-base text-deepRose dark:text-candleGold font-serif italic transition-all duration-500">
+                    Imagine my arms wrapped tightly around you right now. Everything is going to be okay. I love you endlessly.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Discreet Footer & Personalize Button -->
+    <footer class="relative z-10 max-w-5xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 dark:text-stone-500 border-t border-stone-200/50 dark:border-stone-800/60 gap-4">
+        <p>Made with endless love to bring peace to your heart.</p>
+        <button type="button" onclick="openCustomizeModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-stone-200/60 dark:hover:bg-stone-800/60 text-stone-500 dark:text-stone-400 transition-colors" title="Personalize names and love notes">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+            <span>Personalize</span>
+        </button>
+    </footer>
+
+    <!-- MODAL 1: "OPEN WHEN..." LETTER READER -->
+    <div id="envelope-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 dark:bg-black/70 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg bg-cream dark:bg-twilightCard rounded-3xl p-7 sm:p-10 shadow-2xl border border-dustyRose/40 dark:border-candleGold/30">
+            <button type="button" onclick="closeEnvelopeModal()" aria-label="Close letter" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-200/70 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 flex items-center justify-center text-stone-600 dark:text-stone-300 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <span id="modal-envelope-tag" class="text-xs uppercase tracking-widest font-semibold text-deepRose dark:text-candleGold">Open When...</span>
+            <h3 id="modal-envelope-title" class="font-serif text-2xl sm:text-3xl text-stone-800 dark:text-stone-100 mt-1 mb-5">Letter Title</h3>
+
+            <div id="modal-envelope-body" class="space-y-4 text-stone-600 dark:text-stone-300 text-base leading-relaxed font-light">
+                <!-- Content injected dynamically -->
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between">
+                <span class="font-serif italic text-stone-700 dark:text-candleGold">— <span class="husband-sig-inline">Your Husband</span></span>
+                <button type="button" onclick="closeEnvelopeModal(); triggerVirtualHug();" class="px-5 py-2.5 rounded-full bg-deepRose dark:bg-candleGold text-white dark:text-twilight text-xs font-medium shadow-sm hover:opacity-90 transition-opacity">
+                    Accept Hug & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PERSONALIZE / CUSTOMIZATION MODAL -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 dark:bg-black/75 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-xl bg-white dark:bg-twilightCard rounded-3xl p-6 sm:p-8 shadow-2xl border border-stone-200 dark:border-stone-700 my-8">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 class="font-serif text-2xl text-stone-800 dark:text-stone-100">Personalize Your Sanctuary</h3>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Customize names and add your own love notes. Saved automatically on this device.</p>
+                </div>
+                <button type="button" onclick="closeCustomizeModal()" class="w-9 h-9 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="customize-form" onsubmit="saveCustomizations(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Her Name / Pet Name</label>
+                        <input type="text" id="input-wife-name" placeholder="e.g., My Love, Sarah" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-twilight border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:border-deepRose dark:focus:border-candleGold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Your Signature</label>
+                        <input type="text" id="input-husband-name" placeholder="e.g., Your Husband, Alex" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-twilight border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:border-deepRose dark:focus:border-candleGold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Special Couple's Song Link (YouTube or Spotify URL - Optional)</label>
+                    <input type="url" id="input-custom-song" placeholder="https://www.youtube.com/watch?v=... or https://open.spotify.com/track/..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-twilight border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:border-deepRose dark:focus:border-candleGold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Add a Custom "Why I Love You" Note (Optional)</label>
+                    <input type="text" id="input-custom-reason" placeholder="Write something specific you adore about her..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-twilight border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:border-deepRose dark:focus:border-candleGold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Main Love Letter Message</label>
+                    <textarea id="input-main-letter" rows="4" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-twilight border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:border-deepRose dark:focus:border-candleGold leading-relaxed"></textarea>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-cream dark:bg-twilight border border-dustyRose/30 dark:border-stone-700">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-semibold text-stone-700 dark:text-stone-200">Send Her a Personalized Link</p>
+                            <p class="text-[11px] text-stone-500 dark:text-stone-400">Copies a link with her name, signature & song built right in.</p>
+                        </div>
+                        <button type="button" onclick="copyShareableLink()" class="shrink-0 px-3.5 py-2 rounded-full bg-sage/25 hover:bg-sage/40 text-deepSage dark:text-sage text-xs font-semibold transition-colors">
+                            <span id="copy-link-label">Copy Link</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="resetDefaults()" class="text-xs text-stone-400 hover:text-rose-500 underline">
+                        Reset to Original Defaults
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-deepRose dark:bg-candleGold text-white dark:text-twilight text-xs font-semibold shadow-md hover:opacity-95">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. STATE & DEFAULT ROMANTIC CONTENT
+           ========================================================================== */
+        const DEFAULT_DATA = {
+            wifeName: "My Love",
+            husbandName: "Your Husband",
+            customSongUrl: "",
+            mainLetter: `Whenever life feels heavy, rushed, or overwhelming, I want you to come back to this little corner of the world and remember one unshakeable truth: you never have to face anything alone.\n\nI see how hard you try every single day, how deeply you care for everyone around you, and how much grace you carry even when you're tired. You don't have to be strong all the time with me. Let me be your safe harbor, your quiet place to rest, and your biggest cheerleader.\n\nNo matter what today brought, you are more than enough—just as you are. I love you more than words could ever hold.`,
+            reasons: [
+                { title: "Your Gentle Heart", text: "The kindness and warmth you bring into our home turns ordinary days into my favorite memories." },
+                { title: "Your Beautiful Smile", text: "Even on my hardest days, seeing you smile instantly melts away all my stress and makes everything feel right." },
+                { title: "Your Quiet Strength", text: "I admire how resilient and thoughtful you are, even when you feel like you're running on empty." },
+                { title: "The Way You Care", text: "You love so deeply and selflessly. Now it's my turn to pour that same care right back into you." },
+                { title: "Our Peaceful Moments", text: "Simply sitting beside you in silence feels more comforting than anywhere else in the world." },
+                { title: "U r the love of my life", text: "Every day with you reminds me that my heart found its true home—you are my forever and always." },
+                { title: "Your Thoughtfulness", text: "I notice all the little things you do that no one else sees, and I appreciate every single one." },
+                { title: "Just Being You", text: "You don't have to achieve or fix anything to be worthy of rest and unconditional love." },
+                { title: "Our Future Together", text: "Every season of life is brighter, softer, and sweeter simply because I get to walk through it holding your hand." }
+            ]
+        };
+
+        const CURATED_TRACKS = [
+            {
+                id: "kinna-sona",
+                label: "Kinna Sona",
+                title: "Kinna Sona",
+                artist: "Jubin Nautiyal • Bhaag Johnny",
+                moodTag: "Gentle & Uplifting",
+                subtitle: "A soft reminder of how lovely and precious you are to me—even on tired, stressful days.",
+                supportNote: "\"Whenever you feel worn out or self-critical, let this be my reminder that you are endlessly lovely to me.\"",
+                youtubeUrl: "https://www.youtube.com/results?search_query=Kinna+Sona+Jubin+Nautiyal+Bhaag+Johnny+song",
+                chordFreqs: [261.63, 329.63, 392.00, 493.88],
+                melodyNotes: [523.25, 659.25, 783.99, 659.25, 587.33, 523.25],
+                tempoMs: 1150
+            },
+            {
+                id: "agar-tum-saath-ho",
+                label: "Agar Tum Saath Ho",
+                title: "Agar Tum Saath Ho",
+                artist: "Alka Yagnik & Arijit Singh • Tamasha",
+                moodTag: "Deep Reassurance",
+                subtitle: "For heavy moments when your mind feels crowded—as long as we're together, we can breathe through anything.",
+                supportNote: "\"You don't have to carry the storm alone. With your hand in mine, we take things one calm breath at a time.\"",
+                youtubeUrl: "https://www.youtube.com/results?search_query=Agar+Tum+Saath+Ho+Alka+Yagnik+Arijit+Singh+Tamasha",
+                chordFreqs: [220.00, 261.63, 329.63, 392.00],
+                melodyNotes: [440.00, 523.25, 659.25, 587.33, 523.25, 440.00],
+                tempoMs: 1250
+            },
+            {
+                id: "tum-se-hi",
+                label: "Tum Se Hi",
+                title: "Tum Se Hi",
+                artist: "Mohit Chauhan • Jab We Met",
+                moodTag: "Warm & Grounding",
+                subtitle: "Warm, comforting, and steady—a gentle hug of a song that brings peace back into the room.",
+                supportNote: "\"Even in quiet or stressful hours, my heart feels calmer and lighter just loving you.\"",
+                youtubeUrl: "https://www.youtube.com/results?search_query=Tum+Se+Hi+Mohit+Chauhan+Jab+We+Met",
+                chordFreqs: [174.61, 220.00, 261.63, 349.23],
+                melodyNotes: [349.23, 440.00, 523.25, 659.25, 523.25, 440.00],
+                tempoMs: 1100
+            }
+        ];
+
+        const BUBBLE_AFFIRMATIONS = [
+            "You're doing great, sweetheart.",
+            "Breathe out... let your shoulders drop.",
+            "I've got you, always.",
+            "Let that tension go.",
+            "You are so deeply loved.",
+            "One gentle moment at a time.",
+            "You don't have to carry it all.",
+            "I am so proud of you.",
+            "Rest your mind, my love.",
+            "You are safe right here.",
+            "Everything will work out.",
+            "Sending you a forehead kiss."
+        ];
+
+        const ENVELOPE_LETTERS = [
+            {
+                tag: "Open When You Feel Overwhelmed",
+                title: "Pause & Let Me Hold the Weight",
+                paragraphs: [
+                    "Stop right where you are and take one slow, deep breath with me. Whatever is on your to-do list, whatever expectations are pressing on your shoulders—they can wait for ten minutes.",
+                    "You do not have to solve everything today. You don't have to carry the whole world on your back. Lean on me, tell me what's weighing on your mind, or simply let me take care of dinner and the small things tonight.",
+                    "You are safe, you are supported, and we are a team—always."
+                ]
+            },
+            {
+                tag: "Open When You Doubt Yourself",
+                title: "Through My Eyes, You Are Extraordinary",
+                paragraphs: [
+                    "I wish you could see yourself through my eyes for just five seconds. If you could, you would never doubt your worth, your beauty, or your capability ever again.",
+                    "You bring so much light, intelligence, and grace into this world. Even on days when you feel like you fell short, you are still my hero and my favorite person.",
+                    "Be gentle with yourself today, sweetheart. Speak to yourself the way I speak to you—with endless patience and admiration."
+                ]
+            },
+            {
+                tag: "Open When You Just Need a Hug",
+                title: "Wrapped in My Arms, Always",
+                paragraphs: [
+                    "Close your eyes for a brief moment and imagine me pulling you close, resting my chin gently on your head, and holding you until your breathing slows down.",
+                    "No words needed, no explanations required. Just warmth, safety, and the steady reminder that you are the most cherished woman in the world.",
+                    "Whenever you're ready, tap the button below to feel a little extra warmth sent straight to your heart."
+                ]
+            }
+        ];
+
+        let appData = JSON.parse(localStorage.getItem('sanctuaryLoveData')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let displayedCards = [];
+        let audioCtx = null;
+        let masterGain = null;
+
+        /* ==========================================================================
+           2. HELPER UTILITIES & PERSONALIZATION RENDERING
+           ========================================================================== */
+        function escapeHTML(str = "") {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function loadUrlPersonalization() {
+            const params = new URLSearchParams(window.location.search);
+            const w = params.get('for');
+            const h = params.get('from');
+            const s = params.get('song');
+            if (w || h || s) {
+                if (w) appData.wifeName = w;
+                if (h) appData.husbandName = h;
+                if (s) appData.customSongUrl = s;
+                localStorage.setItem('sanctuaryLoveData', JSON.stringify(appData));
+            }
+        }
+
+        function applyPersonalization() {
+            const wifeName = appData.wifeName || DEFAULT_DATA.wifeName;
+            const husbandName = appData.husbandName || DEFAULT_DATA.husbandName;
+
+            document.querySelectorAll('.wife-name-display').forEach(el => {
+                el.textContent = wifeName;
+            });
+
+            const sigDisplay = document.getElementById('husband-signature-display');
+            if (sigDisplay) sigDisplay.textContent = husbandName;
+
+            document.querySelectorAll('.husband-sig-inline').forEach(el => {
+                el.textContent = husbandName;
+            });
+
+            const letterBody = document.getElementById('main-letter-body');
+            if (letterBody) {
+                const paragraphs = (appData.mainLetter || DEFAULT_DATA.mainLetter)
+                    .split(/\n\s*\n/)
+                    .map(p => p.trim())
+                    .filter(Boolean);
+
+                letterBody.innerHTML = paragraphs
+                    .map(p => `<p>${escapeHTML(p).replace(/\n/g, '<br>')}</p>`)
+                    .join('');
+            }
+        }
+
+        function startGuidedSanctuary() {
+            const breathingEl = document.getElementById('breathing-section');
+            if (breathingEl) {
+                breathingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            if (!isBreathing) {
+                setTimeout(() => {
+                    toggleBreathing();
+                }, 450);
+            }
+        }
+
+        /* ==========================================================================
+           3. GUIDED BREATHING ORB (4s INHALE, 4s HOLD, 6s EXHALE)
+           ========================================================================== */
+        let isBreathing = false;
+        let breathTimeout = null;
+        let breathCountdownInterval = null;
+        let breathCycles = 0;
+
+        function toggleBreathing() {
+            const btn = document.getElementById('breath-toggle-btn');
+            if (!isBreathing) {
+                isBreathing = true;
+                if (btn) btn.textContent = 'Pause Breathing';
+                runBreathPhase('inhale', 4, 'Breathe In Slowly...', 'Through your nose');
+            } else {
+                stopBreathing();
+            }
+        }
+
+        function stopBreathing() {
+            isBreathing = false;
+            clearTimeout(breathTimeout);
+            clearInterval(breathCountdownInterval);
+            breathTimeout = null;
+            breathCountdownInterval = null;
+
+            const orb = document.getElementById('breathing-orb');
+            const instruction = document.getElementById('breath-instruction');
+            const timer = document.getElementById('breath-timer');
+            const btn = document.getElementById('breath-toggle-btn');
+
+            if (orb) orb.classList.remove('inhale', 'hold', 'exhale');
+            if (instruction) instruction.textContent = 'Paused';
+            if (timer) timer.textContent = 'Whenever you are ready';
+            if (btn) btn.textContent = 'Start Guided Breathing';
+        }
+
+        function runBreathPhase(phase, seconds, label, subLabel) {
+            if (!isBreathing) return;
+
+            const orb = document.getElementById('breathing-orb');
+            const instruction = document.getElementById('breath-instruction');
+            const timer = document.getElementById('breath-timer');
+
+            if (orb) {
+                orb.classList.remove('inhale', 'hold', 'exhale');
+                void orb.offsetWidth;
+                orb.classList.add(phase);
+            }
+
+            if (instruction) instruction.textContent = label;
+
+            let remaining = seconds;
+            if (timer) timer.textContent = `${subLabel} • ${remaining}s`;
+
+            clearInterval(breathCountdownInterval);
+            breathCountdownInterval = setInterval(() => {
+                remaining -= 1;
+                if (remaining > 0 && timer) {
+                    timer.textContent = `${subLabel} • ${remaining}s`;
+                } else {
+                    clearInterval(breathCountdownInterval);
+                }
+            }, 1000);
+
+            breathTimeout = setTimeout(() => {
+                if (!isBreathing) return;
+                if (phase === 'inhale') {
+                    runBreathPhase('hold', 4, 'Hold Gently...', 'Soften your shoulders');
+                } else if (phase === 'hold') {
+                    runBreathPhase('exhale', 6, 'Breathe Out Softly...', 'Let all tension melt away');
+                } else {
+                    breathCycles += 1;
+                    const badge = document.getElementById('cycle-count');
+                    if (badge) badge.textContent = String(breathCycles);
+                    runBreathPhase('inhale', 4, 'Breathe In Slowly...', 'Through your nose');
+                }
+            }, seconds * 1000);
+        }
+
+        /* ==========================================================================
+           4. WORRY JAR & CALM TOUCH SENSORY BUBBLES
+           ========================================================================== */
+        function releaseWorry() {
+            const input = document.getElementById('worry-input');
+            const reassurance = document.getElementById('worry-reassurance');
+            if (!input) return;
+
+            const text = input.value.trim();
+            if (!text) {
+                input.focus();
+                if (reassurance) {
+                    reassurance.textContent = "Write a few words about what's weighing on you, or tap a calm bubble beside it.";
+                    reassurance.classList.remove('hidden');
+                }
+                return;
+            }
+
+            input.classList.add('worry-dissolving');
+            if (reassurance) {
+                reassurance.textContent = "It is gone. You don't have to carry that weight alone anymore—I'm right here beside you.";
+                reassurance.classList.remove('hidden');
+            }
+
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => spawnSingleHeart(true), i * 160);
+            }
+
+            setTimeout(() => {
+                input.value = '';
+                input.classList.remove('worry-dissolving');
+            }, 1450);
+        }
+
+        function initCalmBubbles() {
+            const grid = document.getElementById('calm-bubbles-grid');
+            if (!grid) return;
+
+            const bubbleColors = [
+                'bg-dustyRose/35 dark:bg-rose-400/20 border-dustyRose/50',
+                'bg-sage/35 dark:bg-sage/20 border-sage/50',
+                'bg-lavender/40 dark:bg-purple-400/20 border-lavender/60',
+                'bg-amber-200/45 dark:bg-candleGold/20 border-amber-300/60'
+            ];
+
+            grid.innerHTML = BUBBLE_AFFIRMATIONS.map((msg, idx) => {
+                const colorClass = bubbleColors[idx % bubbleColors.length];
+                return `
+                    <button type="button" data-bubble-idx="${idx}" onclick="popCalmBubble(${idx}, this)" aria-label="Calm bubble ${idx + 1}" class="calm-bubble aspect-square rounded-full border ${colorClass} shadow-sm hover:scale-105 active:scale-90 flex items-center justify-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/60 dark:bg-white/25"></span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function popCalmBubble(index, btnEl) {
+            const affirmationText = document.getElementById('bubble-affirmation-text');
+            const message = BUBBLE_AFFIRMATIONS[index] || "You are deeply loved.";
+
+            if (affirmationText) {
+                affirmationText.textContent = `"${message}"`;
+            }
+
+            if (btnEl) {
+                btnEl.classList.toggle('popped');
+            }
+
+            playSoftChime(392.00 + (index % 5) * 65);
+        }
+
+        function resetCalmBubbles() {
+            document.querySelectorAll('#calm-bubbles-grid .calm-bubble').forEach(el => {
+                el.classList.remove('popped');
+            });
+            const affirmationText = document.getElementById('bubble-affirmation-text');
+            if (affirmationText) {
+                affirmationText.textContent = "Fresh bubbles ready—tap any one for a gentle chime & note...";
+            }
+            playSoftChime(523.25);
+        }
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.24;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSoftChime(freq = 523.25) {
+            try {
+                ensureAudioContext();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.09, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.9);
+            } catch (e) {
+                // Ignore audio errors if restricted
+            }
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE COMFORT CARDS ("WHY YOU ARE MY EVERYTHING")
+           ========================================================================== */
+        function shuffleLoveCards() {
+            const reasons = appData.reasons && appData.reasons.length ? appData.reasons : DEFAULT_DATA.reasons;
+            const shuffled = [...reasons].sort(() => Math.random() - 0.5);
+            displayedCards = shuffled.slice(0, Math.min(6, shuffled.length));
+            renderLoveCards();
+        }
+
+        function renderLoveCards() {
+            const grid = document.getElementById('reasons-grid');
+            if (!grid) return;
+
+            grid.innerHTML = displayedCards.map((item, idx) => `
+                <div onclick="flipCard(this)" role="button" tabindex="0" aria-label="Flip love note ${idx + 1}: ${escapeHTML(item.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this);}" class="love-card h-56 cursor-pointer select-none">
+                    <div class="card-inner">
+                        <!-- Front Face -->
+                        <div class="card-face rounded-3xl bg-white/85 dark:bg-twilightCard/85 backdrop-blur-md p-6 border border-dustyRose/35 dark:border-stone-700/60 shadow-md hover:shadow-xl transition-shadow flex flex-col items-center justify-center text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-deepRose dark:text-candleGold font-semibold mb-2">Note #${idx + 1}</span>
+                            <h3 class="font-serif text-xl text-stone-800 dark:text-stone-100">${escapeHTML(item.title)}</h3>
+                            <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-deepRose dark:text-candleGold">
+                                <span>Tap to open note</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="card-face card-back rounded-3xl bg-gradient-to-br from-rose-50/95 via-cream to-lavender/45 dark:from-twilightCard dark:via-twilight dark:to-purple-950/45 p-6 border border-deepRose/35 dark:border-candleGold/35 shadow-lg flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-relaxed">
+                                "${escapeHTML(item.text)}"
+                            </p>
+                            <span class="mt-4 text-[11px] text-deepRose dark:text-candleGold font-medium">Tap again to close</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipCard(cardContainer) {
+            if (!cardContainer) return;
+            cardContainer.classList.toggle('is-flipped');
+            playSoftChime(cardContainer.classList.contains('is-flipped') ? 587.33 : 440.00);
+        }
+
+        /* ==========================================================================
+           6. "OPEN WHEN..." ENVELOPE MODAL
+           ========================================================================== */
+        function openEnvelope(index) {
+            const letter = ENVELOPE_LETTERS[index];
+            const modal = document.getElementById('envelope-modal');
+            if (!letter || !modal) return;
+
+            const tagEl = document.getElementById('modal-envelope-tag');
+            const titleEl = document.getElementById('modal-envelope-title');
+            const bodyEl = document.getElementById('modal-envelope-body');
+
+            if (tagEl) tagEl.textContent = letter.tag;
+            if (titleEl) titleEl.textContent = letter.title;
+            if (bodyEl) {
+                bodyEl.innerHTML = letter.paragraphs
+                    .map(p => `<p>${escapeHTML(p)}</p>`)
+                    .join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEnvelopeModal() {
+            const modal = document.getElementById('envelope-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ==========================================================================
+           7. VIRTUAL HUG & FLOATING HEARTS
+           ========================================================================== */
+        function triggerVirtualHug() {
+            const overlay = document.getElementById('hug-glow-overlay');
+            const banner = document.getElementById('hug-message-banner');
+
+            if (overlay) {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+            }
+            if (banner) {
+                banner.classList.remove('hidden');
+            }
+
+            for (let i = 0; i < 16; i++) {
+                setTimeout(() => spawnSingleHeart(false), i * 150);
+            }
+
+            setTimeout(() => {
+                if (overlay) {
+                    overlay.classList.remove('opacity-100');
+                    overlay.classList.add('opacity-0');
+                }
+            }, 3400);
+        }
+
+        function spawnSingleHeart(softOnly = false) {
+            const container = document.getElementById('hearts-container');
+            if (!container) return;
+
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const leftPos = Math.random() * 90 + 5;
+            const size = softOnly ? (Math.random() * 14 + 14) : (Math.random() * 20 + 18);
+            const colors = ['#D8A7A7', '#E8C589', '#C8BFE7', '#E11D48'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            heart.style.left = `${leftPos}vw`;
+            heart.innerHTML = `
+                <svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="${color}" style="opacity: 0.85;">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                </svg>
+            `;
+
+            container.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 4600);
+        }
+
+        /* ==========================================================================
+           8. CANDLELIGHT THEME & CALMING AUDIO TOGGLES
+           ========================================================================== */
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('sanctuaryDarkMode', isDark ? '1' : '0');
+            updateThemeToggleUI(isDark);
+        }
+
+        function updateThemeToggleUI(isDark) {
+            const moonIcon = document.getElementById('theme-icon-moon');
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const label = document.getElementById('theme-label');
+
+            if (isDark) {
+                moonIcon?.classList.add('hidden');
+                sunIcon?.classList.remove('hidden');
+                if (label) label.textContent = 'Daylight';
+            } else {
+                moonIcon?.classList.remove('hidden');
+                sunIcon?.classList.add('hidden');
+                if (label) label.textContent = 'Candlelight';
+            }
+        }
+
+        let ambientNodes = [];
+        let isAmbientPlaying = false;
+
+        function toggleSoundscape() {
+            if (!isAmbientPlaying) {
+                startAmbientSoundscape();
+            } else {
+                stopAmbientSoundscape();
+            }
+        }
+
+        function startAmbientSoundscape() {
+            try {
+                ensureAudioContext();
+                stopAmbientSoundscape(true);
+                isAmbientPlaying = true;
+                updateAudioToggleUI(true);
+
+                const padGain = audioCtx.createGain();
+                padGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                padGain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 1.5);
+                padGain.connect(masterGain);
+
+                [130.81, 196.00, 329.63].forEach(freq => {
+                    const osc = audioCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    osc.connect(padGain);
+                    osc.start();
+                    ambientNodes.push(osc);
+                });
+                ambientNodes.push(padGain);
+            } catch (e) {
+                updateAudioToggleUI(false);
+            }
+        }
+
+        function stopAmbientSoundscape(keepFlag = false) {
+            if (!keepFlag) {
+                isAmbientPlaying = false;
+                updateAudioToggleUI(false);
+            }
+            ambientNodes.forEach(node => {
+                try {
+                    if (typeof node.stop === 'function') node.stop();
+                    node.disconnect();
+                } catch (e) {
+                    // Ignore already stopped nodes
+                }
+            });
+            ambientNodes = [];
+        }
+
+        function updateAudioToggleUI(playing) {
+            const iconOff = document.getElementById('audio-icon-off');
+            const iconOn = document.getElementById('audio-icon-on');
+            const label = document.getElementById('audio-label');
+
+            if (playing) {
+                iconOff?.classList.add('hidden');
+                iconOn?.classList.remove('hidden');
+                if (label) label.textContent = 'Audio On';
+            } else {
+                iconOff?.classList.remove('hidden');
+                iconOn?.classList.add('hidden');
+                if (label) label.textContent = 'Calm Audio';
+            }
+        }
+
+        /* ==========================================================================
+           9. SOOTHING MUSIC & MELODIES SWITCHER + WEB AUDIO MELODY PLAYER
+           ========================================================================== */
+        let currentSelectedTrackId = "kinna-sona";
+        let isMelodyPlaying = false;
+        let melodyInterval = null;
+        let melodyStepIndex = 0;
+        let melodyPadOscillators = [];
+        let melodyPadGain = null;
+
+        function parseMediaUrl(rawUrl) {
+            if (!rawUrl) return null;
+            try {
+                const urlObj = new URL(rawUrl);
+                if (urlObj.hostname.includes('youtube.com') || urlObj.hostname === 'youtu.be' || urlObj.hostname.includes('spotify.com')) {
+                    return { externalUrl: rawUrl };
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function getAvailableTracks() {
+            const tracks = [...CURATED_TRACKS];
+            const parsedCustom = parseMediaUrl(appData.customSongUrl);
+            if (parsedCustom) {
+                tracks.unshift({
+                    id: "custom",
+                    label: "Our Special Song ♥",
+                    title: "Our Special Song",
+                    artist: "Chosen Just For You",
+                    moodTag: "Chosen Just For You",
+                    subtitle: "A personal song picked by your husband to lift your spirit and calm your heart.",
+                    supportNote: "\"I picked this one with you in mind—close your eyes, breathe slowly, and feel my love.\"",
+                    youtubeUrl: parsedCustom.externalUrl,
+                    chordFreqs: [246.94, 311.13, 369.99, 466.16],
+                    melodyNotes: [493.88, 622.25, 739.99, 622.25, 554.37, 493.88],
+                    tempoMs: 1150
+                });
+            }
+            return tracks;
+        }
+
+        function renderMusicSection() {
+            const tracks = getAvailableTracks();
+            if (!tracks.some(t => t.id === currentSelectedTrackId)) {
+                currentSelectedTrackId = tracks[0].id;
+            }
+            const activeTrack = tracks.find(t => t.id === currentSelectedTrackId) || tracks[0];
+
+            const btnContainer = document.getElementById('music-track-buttons');
+            if (btnContainer) {
+                btnContainer.innerHTML = tracks.map(track => {
+                    const isActive = track.id === activeTrack.id;
+                    return `
+                        <button type="button" onclick="selectMusicTrack('${track.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 border ${
+                            isActive
+                                ? 'bg-deepRose dark:bg-candleGold text-white dark:text-twilight border-deepRose dark:border-candleGold shadow-md'
+                                : 'bg-white/80 dark:bg-twilight text-stone-600 dark:text-stone-300 border-stone-200/80 dark:border-stone-700 hover:border-dustyRose'
+                        }">
+                            ${escapeHTML(track.label)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const cardsContainer = document.getElementById('music-track-cards');
+            if (cardsContainer) {
+                cardsContainer.innerHTML = CURATED_TRACKS.map(track => {
+                    const isSelected = track.id === activeTrack.id;
+                    return `
+                        <div onclick="selectMusicTrack('${track.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMusicTrack('${track.id}');}" class="cursor-pointer rounded-2xl p-4 border transition-all duration-300 ${
+                            isSelected
+                                ? 'bg-rose-50/90 dark:bg-twilight border-deepRose dark:border-candleGold shadow-md'
+                                : 'bg-white/70 dark:bg-twilight/60 border-stone-200/70 dark:border-stone-700/60 hover:border-dustyRose/60'
+                        }">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-dustyRose/20 dark:bg-candleGold/15 text-deepRose dark:text-candleGold">
+                                    ${escapeHTML(track.moodTag)}
+                                </span>
+                                ${isSelected ? '<span class="text-[11px] font-semibold text-deepRose dark:text-candleGold">Selected</span>' : ''}
+                            </div>
+                            <h5 class="font-serif text-lg text-stone-800 dark:text-stone-100">${escapeHTML(track.title)}</h5>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${escapeHTML(track.artist)}</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-300 mt-2 leading-relaxed">${escapeHTML(track.subtitle)}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const ytLinksContainer = document.getElementById('youtube-song-links');
+            if (ytLinksContainer) {
+                ytLinksContainer.innerHTML = tracks.map(track => `
+                    <a href="${escapeHTML(track.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-twilightCard hover:bg-rose-50 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200/80 dark:border-stone-700 text-xs font-medium transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span>${escapeHTML(track.label)}</span>
+                    </a>
+                `).join('');
+            }
+
+            const tagEl = document.getElementById('active-track-mood-tag');
+            const titleEl = document.getElementById('active-track-title');
+            const subEl = document.getElementById('active-track-subtitle');
+            const noteEl = document.getElementById('active-track-support-note');
+            const extLink = document.getElementById('active-track-external-link');
+
+            if (tagEl) tagEl.textContent = `${activeTrack.moodTag} • ${activeTrack.artist}`;
+            if (titleEl) titleEl.textContent = activeTrack.title;
+            if (subEl) subEl.textContent = activeTrack.subtitle;
+            if (noteEl) noteEl.textContent = activeTrack.supportNote;
+            if (extLink) {
+                extLink.href = activeTrack.youtubeUrl;
+                extLink.innerHTML = `
+                    <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Open "${escapeHTML(activeTrack.title)}" on YouTube</span>
+                `;
+            }
+        }
+
+        function selectMusicTrack(trackId) {
+            currentSelectedTrackId = trackId;
+            renderMusicSection();
+            if (isMelodyPlaying) {
+                stopMelodyPlayback(true);
+                startMelodyPlayback();
+            }
+        }
+
+        function toggleMelodyPlayback() {
+            if (isMelodyPlaying) {
+                stopMelodyPlayback();
+            } else {
+                startMelodyPlayback();
+            }
+        }
+
+        function startMelodyPlayback() {
+            try {
+                ensureAudioContext();
+                stopMelodyPlayback(true);
+
+                const tracks = getAvailableTracks();
+                const activeTrack = tracks.find(t => t.id === currentSelectedTrackId) || tracks[0];
+
+                isMelodyPlaying = true;
+                melodyStepIndex = 0;
+                updateMelodyUI(true, activeTrack.title);
+
+                melodyPadGain = audioCtx.createGain();
+                melodyPadGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                melodyPadGain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.2);
+                melodyPadGain.connect(masterGain);
+
+                activeTrack.chordFreqs.forEach(freq => {
+                    const osc = audioCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    osc.connect(melodyPadGain);
+                    osc.start();
+                    melodyPadOscillators.push(osc);
+                });
+
+                const playStepNote = () => {
+                    if (!isMelodyPlaying || !audioCtx) return;
+                    const noteFreq = activeTrack.melodyNotes[melodyStepIndex % activeTrack.melodyNotes.length];
+                    melodyStepIndex += 1;
+
+                    const now = audioCtx.currentTime;
+                    const noteOsc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+
+                    noteOsc.type = 'triangle';
+                    noteOsc.frequency.setValueAtTime(noteFreq, now);
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(masterGain);
+                    noteOsc.start(now);
+                    noteOsc.stop(now + 1.1);
+                };
+
+                playStepNote();
+                melodyInterval = setInterval(playStepNote, activeTrack.tempoMs || 1150);
+            } catch (e) {
+                updateMelodyUI(false);
+            }
+        }
+
+        function stopMelodyPlayback(keepFlag = false) {
+            if (!keepFlag) {
+                isMelodyPlaying = false;
+                updateMelodyUI(false);
+            }
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+            melodyPadOscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                    osc.disconnect();
+                } catch (e) {
+                    // Ignore already stopped oscillators
+                }
+            });
+            melodyPadOscillators = [];
+            if (melodyPadGain) {
+                try {
+                    melodyPadGain.disconnect();
+                } catch (e) {
+                    // Ignore
+                }
+                melodyPadGain = null;
+            }
+        }
+
+        function updateMelodyUI(playing, trackTitle = "") {
+            const playIcon = document.getElementById('melody-icon-play');
+            const pauseIcon = document.getElementById('melody-icon-pause');
+            const statusText = document.getElementById('melody-status-text');
+            const statusDot = document.getElementById('melody-status-dot');
+
+            if (playing) {
+                playIcon?.classList.add('hidden');
+                pauseIcon?.classList.remove('hidden');
+                if (statusText) statusText.textContent = `Playing Gentle Melody • ${trackTitle}`;
+                if (statusDot) {
+                    statusDot.classList.remove('bg-stone-300', 'dark:bg-stone-600');
+                    statusDot.classList.add('bg-deepSage', 'dark:bg-candleGold', 'animate-pulse');
+                }
+            } else {
+                playIcon?.classList.remove('hidden');
+                pauseIcon?.classList.add('hidden');
+                if (statusText) statusText.textContent = 'Melody Paused';
+                if (statusDot) {
+                    statusDot.classList.remove('bg-deepSage', 'dark:bg-candleGold', 'animate-pulse');
+                    statusDot.classList.add('bg-stone-300', 'dark:bg-stone-600');
+                }
+            }
+        }
+
+        /* ==========================================================================
+           10. PERSONALIZATION MODAL & SHAREABLE LINK
+           ========================================================================== */
+        function openCustomizeModal() {
+            const modal = document.getElementById('customize-modal');
+            if (!modal) return;
+
+            document.getElementById('input-wife-name').value = appData.wifeName || "";
+            document.getElementById('input-husband-name').value = appData.husbandName || "";
+            document.getElementById('input-custom-song').value = appData.customSongUrl || "";
+            document.getElementById('input-custom-reason').value = "";
+            document.getElementById('input-main-letter').value = appData.mainLetter || DEFAULT_DATA.mainLetter;
+
+            const copyLabel = document.getElementById('copy-link-label');
+            if (copyLabel) copyLabel.textContent = 'Copy Link';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCustomizeModal() {
+            const modal = document.getElementById('customize-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomizations(event) {
+            event.preventDefault();
+            const wifeVal = document.getElementById('input-wife-name').value.trim();
+            const husbandVal = document.getElementById('input-husband-name').value.trim();
+            const songVal = document.getElementById('input-custom-song').value.trim();
+            const reasonVal = document.getElementById('input-custom-reason').value.trim();
+            const letterVal = document.getElementById('input-main-letter').value.trim();
+
+            appData.wifeName = wifeVal || DEFAULT_DATA.wifeName;
+            appData.husbandName = husbandVal || DEFAULT_DATA.husbandName;
+            appData.customSongUrl = songVal;
+            appData.mainLetter = letterVal || DEFAULT_DATA.mainLetter;
+
+            if (reasonVal) {
+                appData.reasons = [
+                    { title: `For ${appData.wifeName}`, text: reasonVal },
+                    ...(appData.reasons || DEFAULT_DATA.reasons)
+                ];
+            }
+
+            localStorage.setItem('sanctuaryLoveData', JSON.stringify(appData));
+            applyPersonalization();
+            renderMusicSection();
+            shuffleLoveCards();
+            closeCustomizeModal();
+        }
+
+        function buildShareableUrl() {
+            const w = (document.getElementById('input-wife-name')?.value || appData.wifeName || "").trim();
+            const h = (document.getElementById('input-husband-name')?.value || appData.husbandName || "").trim();
+            const s = (document.getElementById('input-custom-song')?.value || appData.customSongUrl || "").trim();
+
+            const baseUrl = window.location.href.split('?')[0];
+            const url = new URL(baseUrl);
+            if (w && w !== DEFAULT_DATA.wifeName) url.searchParams.set('for', w);
+            if (h && h !== DEFAULT_DATA.husbandName) url.searchParams.set('from', h);
+            if (s) url.searchParams.set('song', s);
+            return url.toString();
+        }
+
+        function copyShareableLink() {
+            const shareUrl = buildShareableUrl();
+            const label = document.getElementById('copy-link-label');
+
+            const tempInput = document.createElement('input');
+            tempInput.value = shareUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                if (label) label.textContent = 'Copied!';
+            } catch (e) {
+                if (label) label.textContent = 'Ready';
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function resetDefaults() {
+            localStorage.removeItem('sanctuaryLoveData');
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            applyPersonalization();
+            renderMusicSection();
+            shuffleLoveCards();
+            closeCustomizeModal();
+        }
+
+        /* ==========================================================================
+           11. AMBIENT BACKGROUND CANVAS (SOFT FLOATING BOKEH & PETALS)
+           ========================================================================== */
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let particles = [];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            if (!canvas) return;
+            const count = window.innerWidth < 640 ? 18 : 32;
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 18 + 8,
+                dx: (Math.random() - 0.5) * 0.25,
+                dy: -(Math.random() * 0.25 + 0.08),
+                alpha: Math.random() * 0.14 + 0.04,
+                hueType: Math.floor(Math.random() * 3)
+            }));
+        }
+
+        function drawParticles() {
+            if (!canvas || !ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isDark = document.documentElement.classList.contains('dark');
+
+            particles.forEach(p => {
+                p.x += p.dx;
+                p.y += p.dy;
+
+                if (p.y < -40) {
+                    p.y = canvas.height + 40;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -40) p.x = canvas.width + 40;
+                if (p.x > canvas.width + 40) p.x = -40;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                if (isDark) {
+                    const darkColors = [
+                        `rgba(232, 197, 137, ${p.alpha * 0.7})`,
+                        `rgba(216, 167, 167, ${p.alpha * 0.6})`,
+                        `rgba(200, 191, 231, ${p.alpha * 0.55})`
+                    ];
+                    ctx.fillStyle = darkColors[p.hueType];
+                } else {
+                    const lightColors = [
+                        `rgba(216, 167, 167, ${p.alpha})`,
+                        `rgba(156, 175, 156, ${p.alpha})`,
+                        `rgba(200, 191, 231, ${p.alpha})`
+                    ];
+                    ctx.fillStyle = lightColors[p.hueType];
+                }
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        /* ==========================================================================
+           12. INITIALIZATION
+           ========================================================================== */
+        (function initSanctuary() {
+            const savedDark = localStorage.getItem('sanctuaryDarkMode');
+            if (savedDark === '1') {
+                document.documentElement.classList.add('dark');
+                updateThemeToggleUI(true);
+            }
+
+            loadUrlPersonalization();
+            applyPersonalization();
+            initCalmBubbles();
+            renderMusicSection();
+            shuffleLoveCards();
+
+            resizeCanvas();
+            createParticles();
+            drawParticles();
+        })();
+    </script>
+</body>
+</html>
